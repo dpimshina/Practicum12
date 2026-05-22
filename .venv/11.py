@@ -1,11 +1,10 @@
-def ind_maxlist(a: List[int]) -> int:
-    if not a:
-        raise ValueError("Список пуст")
+def ind_maxlist(a):
+    if len(a) == 1:
+        return 0
 
-    def helper(lst: List[int], idx: int) -> int:
-        if len(lst) == 1:
-            return idx
-        max_idx_rest = helper(lst[1:], idx + 1)
-        return idx if lst[0] >= lst[max_idx_rest - idx] else max_idx_rest
+    index = ind_maxlist(a[1:]) + 1
 
-    return helper(a, 0)
+    if a[0] >= a[index]:
+        return 0
+
+    return index
